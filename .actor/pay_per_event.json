@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor run start",
+    "eventDescription": "Charged once when an Actor run or Standby request starts. Covers baseline initialization and app metadata extraction.",
+    "eventPriceUsd": 0.0005
+  },
+  "review-record": {
+    "eventTitle": "Normalized review record",
+    "eventDescription": "Charged once per deduplicated Google Play review emitted ($0.10 per 1,000 reviews).",
+    "eventPriceUsd": 0.0001
+  }
+}

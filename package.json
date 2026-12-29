@@ -1,0 +1,44 @@
+{
+  "name": "@vcorp-dev/apify-google-play-reviews-pro",
+  "mcpName": "io.github.vcorp-dev/google-play-reviews-pro",
+  "version": "1.0.0",
+  "description": "Google Play Store reviews extractor, app metadata analyzer, Standby HTTP API, and Streamable HTTP MCP server using public HTML + batchexecute RPC (256 MB RAM, zero proxies, zero browser bloat).",
+  "type": "module",
+  "license": "MIT",
+  "author": "VCorp Labs <agentvcorp@gmail.com> (https://github.com/vcorp-dev)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vcorp-dev/apify-google-play-reviews-pro"
+  },
+  "homepage": "https://github.com/vcorp-dev/apify-google-play-reviews-pro#readme",
+  "bugs": {
+    "url": "https://github.com/vcorp-dev/apify-google-play-reviews-pro/issues"
+  },
+  "keywords": [
+    "google-play",
+    "play-store",
+    "android",
+    "reviews",
+    "apify",
+    "apify-actor",
+    "mcp",
+    "model-context-protocol",
+    "pay-per-event",
+    "standby"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "main": "./src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "serve": "node src/http-server.js",
+    "test": "node --test tests/parser.test.js tests/billing.test.js tests/security.test.js tests/pipeline.test.js tests/server.test.js",
+    "test:live": "node --test tests/live.smoke.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "apify": "^3.8.0",
+    "zod": "^3.25.0"
+  }
+}

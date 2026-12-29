@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "name": "google-play-reviews-pro",
+  "title": "Google Play Reviews Pro — Metadata & MCP",
+  "description": "Extract Google Play Store app metadata and paginated reviews with zero proxies or browser bloat (256 MB RAM). Supports country/lang targeting, sort modes, star filters, stateKey incremental diffing, Pay-Per-Event billing, REST API, and Streamable HTTP MCP.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "usesStandbyMode": true,
+  "minMemoryMbytes": 256,
+  "maxMemoryMbytes": 512,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "defaultRunOptions": {
+    "build": "latest",
+    "memoryMbytes": 256,
+    "timeoutSecs": 600
+  }
+}

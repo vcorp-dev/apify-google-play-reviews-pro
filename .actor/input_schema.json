@@ -1,0 +1,99 @@
+{
+  "title": "Google Play Reviews Pro Input",
+  "description": "Extract normalized Google Play Store reviews and app metadata by Android package ID or Play Store URL. Supports country/lang targeting, sorting, star rating filters, and incremental stateKey diffing.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "apps": {
+      "title": "Apps (package IDs or Play Store URLs)",
+      "type": "array",
+      "description": "Android package IDs (e.g. \"com.spotify.music\") or full https://play.google.com/store/apps/details?id=... URLs (max 50 per run).",
+      "editor": "stringList",
+      "prefill": ["com.spotify.music"],
+      "maxItems": 50
+    },
+    "maxReviewsPerApp": {
+      "title": "Max reviews per app",
+      "type": "integer",
+      "description": "Maximum number of deduplicated reviews to extract per app.",
+      "default": 100,
+      "minimum": 0,
+      "maximum": 10000
+    },
+    "country": {
+      "title": "Country (gl)",
+      "type": "string",
+      "description": "Two-letter ISO 3166-1 country code passed as Google Play `gl` parameter (e.g. \"us\", \"gb\", \"de\").",
+      "default": "us",
+      "pattern": "^[a-zA-Z]{2}$",
+      "editor": "textfield"
+    },
+    "lang": {
+      "title": "Language (hl)",
+      "type": "string",
+      "description": "Language code passed as Google Play `hl` parameter (e.g. \"en\", \"es\", \"pt-BR\").",
+      "default": "en",
+      "pattern": "^[a-zA-Z]{2}([-_][a-zA-Z]{2,4})?$",
+      "editor": "textfield"
+    },
+    "sort": {
+      "title": "Sort order",
+      "type": "string",
+      "description": "Review sort order in Google Play batchexecute RPC.",
+      "default": "newest",
+      "enum": ["newest", "relevant", "rating"],
+      "enumTitles": ["Newest", "Most Relevant / Helpful", "Rating"],
+      "editor": "select"
+    },
+    "minRating": {
+      "title": "Minimum star rating",
+      "type": "integer",
+      "description": "Include only reviews with score >= minRating (1-5).",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "maxRating": {
+      "title": "Maximum star rating",
+      "type": "integer",
+      "description": "Include only reviews with score <= maxRating (1-5).",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "stateKey": {
+      "title": "Incremental diff state key",
+      "type": "string",
+      "description": "Optional Key-Value Store key to persist previously seen reviewIds across runs. Labels each review with diffStatus: \"new\" | \"seen\".",
+      "pattern": "^[a-zA-Z0-9._-]{1,64}$",
+      "editor": "textfield"
+    },
+    "onlyNew": {
+      "title": "Emit only new reviews (with stateKey)",
+      "type": "boolean",
+      "description": "When stateKey is set, skip emitting reviews already seen in previous runs.",
+      "default": false
+    },
+    "includeAppSummary": {
+      "title": "Include app summary in APP_SUMMARIES",
+      "type": "boolean",
+      "description": "Persist parsed app metadata (title, developer, rating, installs, ratingsCount, genre, version, updated) into the APP_SUMMARIES Key-Value Store record.",
+      "default": true
+    },
+    "pageSize": {
+      "title": "RPC page size",
+      "type": "integer",
+      "description": "Number of reviews requested per batchexecute RPC call (1-150).",
+      "default": 40,
+      "minimum": 1,
+      "maximum": 150
+    },
+    "delayMs": {
+      "title": "Delay between RPC pages (ms)",
+      "type": "integer",
+      "description": "Polite pacing delay between pagination requests to Google Play.",
+      "default": 150,
+      "minimum": 0,
+      "maximum": 5000
+    }
+  },
+  "required": ["apps"]
+}

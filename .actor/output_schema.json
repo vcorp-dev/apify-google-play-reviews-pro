@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Google Play Reviews Pro Output",
+  "properties": {
+    "reviews": {
+      "type": "string",
+      "title": "Normalized Review Records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "appSummaries": {
+      "type": "string",
+      "title": "App Metadata Summaries",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/APP_SUMMARIES"
+    },
+    "runSummary": {
+      "type": "string",
+      "title": "Run Summary",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/RUN_SUMMARY"
+    }
+  }
+}

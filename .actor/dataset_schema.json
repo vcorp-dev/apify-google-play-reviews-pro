@@ -1,0 +1,67 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "enum": ["review"]
+      },
+      "appId": { "type": "string" },
+      "reviewId": { "type": "string" },
+      "userName": { "type": ["string", "null"] },
+      "score": { "type": ["integer", "null"] },
+      "text": { "type": "string" },
+      "thumbsUpCount": { "type": ["integer", "null"] },
+      "at": { "type": ["string", "null"] },
+      "appVersion": { "type": ["string", "null"] },
+      "replyText": { "type": ["string", "null"] },
+      "repliedAt": { "type": ["string", "null"] },
+      "country": { "type": "string" },
+      "lang": { "type": "string" },
+      "diffStatus": {
+        "type": ["string", "null"],
+        "enum": ["new", "seen", null]
+      },
+      "appUrl": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Reviews Overview",
+      "transformation": {
+        "fields": [
+          "appId",
+          "score",
+          "userName",
+          "text",
+          "thumbsUpCount",
+          "at",
+          "appVersion",
+          "replyText",
+          "repliedAt",
+          "country",
+          "lang",
+          "diffStatus"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appId": { "label": "App ID", "format": "text" },
+          "score": { "label": "Score", "format": "number" },
+          "userName": { "label": "User", "format": "text" },
+          "text": { "label": "Review", "format": "text" },
+          "thumbsUpCount": { "label": "Helpful", "format": "number" },
+          "at": { "label": "Reviewed At", "format": "date" },
+          "appVersion": { "label": "Version", "format": "text" },
+          "replyText": { "label": "Developer Reply", "format": "text" },
+          "repliedAt": { "label": "Replied At", "format": "date" },
+          "country": { "label": "Country", "format": "text" },
+          "lang": { "label": "Lang", "format": "text" },
+          "diffStatus": { "label": "Diff", "format": "text" }
+        }
+      }
+    }
+  }
+}

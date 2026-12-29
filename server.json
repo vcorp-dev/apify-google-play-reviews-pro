@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vcorp-dev/google-play-reviews-pro",
+  "title": "Google Play Reviews Pro MCP Server",
+  "description": "Fast, proxy-free Google Play Store app metadata and paginated reviews extraction over Streamable HTTP MCP with star filtering, sorting, and country/lang targeting.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/vcorp-dev/apify-google-play-reviews-pro",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://grant-mckinsey--google-play-reviews-pro.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Apify API token (Bearer <APIFY_TOKEN>) required for Apify Standby access.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
